@@ -83,11 +83,15 @@ export const WithAuthContext = (
   if (authHeader) {
     for (const [key, value] of Object.entries(authHeader)) {
       if (key === "Client") {
-        // Handle nested Client object
-        for (const [clientKey, clientValue] of Object.entries(value)) {
-          metadata.set(clientKey, clientValue as string);
+        if (value === undefined || value === null) {
+          continue;
         }
-      } else {
+        for (const [clientKey, clientValue] of Object.entries(value)) {
+          if (clientValue !== undefined && clientValue !== null) {
+            metadata.set(clientKey, String(clientValue));
+          }
+        }
+      } else if (value !== undefined && value !== null) {
         metadata.set(key, value);
       }
     }

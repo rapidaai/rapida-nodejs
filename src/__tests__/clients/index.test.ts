@@ -73,6 +73,38 @@ describe('clients/index', () => {
       expect(metadata.get(HEADER_SOURCE_KEY)[0]).toBe(RapidaSource.SDK);
     });
 
+    it('should omit optional auth and client headers without values', () => {
+      const authInfo: ClientAuthInfo = {
+        [HEADER_API_KEY]: 'test-api-key',
+        [HEADER_AUTH_ID]: undefined,
+        Client: {
+          [HEADER_SOURCE_KEY]: RapidaSource.SDK,
+          [HEADER_LANGUAGE]: undefined,
+        },
+      };
+
+      const metadata = WithAuthContext(authInfo);
+      const transportHeaders = metadata.toHttp2Headers();
+
+      expect(metadata.get(HEADER_API_KEY)[0]).toBe('test-api-key');
+      expect(metadata.get(HEADER_AUTH_ID)).toEqual([]);
+      expect(transportHeaders[HEADER_AUTH_ID]).toBeUndefined();
+      expect(transportHeaders[HEADER_LANGUAGE]).toBeDefined();
+      expect(transportHeaders[HEADER_LANGUAGE]).not.toContain(undefined);
+    });
+
+    it('should allow an omitted client context object', () => {
+      const authInfo: ClientAuthInfo = {
+        [HEADER_API_KEY]: 'test-api-key',
+        Client: undefined,
+      };
+
+      const metadata = WithAuthContext(authInfo);
+
+      expect(metadata.get(HEADER_API_KEY)[0]).toBe('test-api-key');
+      expect(metadata.get(HEADER_SOURCE_KEY)).toEqual([]);
+    });
+
     it('should create metadata with user auth info', () => {
       const authInfo: UserAuthInfo = {
         authorization: 'bearer-token',

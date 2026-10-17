@@ -72,6 +72,7 @@ describe('ConnectionConfig', () => {
 
         expect(authInfo[HEADER_API_KEY]).toBe('api-key-123');
         expect(authInfo[HEADER_AUTH_ID]).toBeUndefined();
+        expect(HEADER_AUTH_ID in authInfo).toBe(false);
       });
     });
 
@@ -94,6 +95,7 @@ describe('ConnectionConfig', () => {
 
         expect(authInfo[HEADER_API_KEY]).toBe('sdk-api-key');
         expect(authInfo[HEADER_AUTH_ID]).toBeUndefined();
+        expect(HEADER_AUTH_ID in authInfo).toBe(false);
       });
     });
 

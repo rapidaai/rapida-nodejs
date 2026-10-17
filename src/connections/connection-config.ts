@@ -118,7 +118,7 @@ export class ConnectionConfig {
   }): ClientAuthInfo {
     return {
       [HEADER_API_KEY]: ApiKey,
-      [HEADER_AUTH_ID]: UserId,
+      ...(UserId ? { [HEADER_AUTH_ID]: UserId } : {}),
       Client: {
         [HEADER_SOURCE_KEY]: RapidaSource.WEB_PLUGIN,
       },
@@ -138,7 +138,7 @@ export class ConnectionConfig {
   }): ClientAuthInfo {
     return {
       [HEADER_API_KEY]: ApiKey,
-      [HEADER_AUTH_ID]: UserId,
+      ...(UserId ? { [HEADER_AUTH_ID]: UserId } : {}),
       Client: {
         [HEADER_SOURCE_KEY]: RapidaSource.SDK,
       },
