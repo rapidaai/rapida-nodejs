@@ -1246,4 +1246,3 @@ export namespace GetEndpointLogResponse {
     error?: common_pb.Error.AsObject,
   }
 }
-

@@ -312,4 +312,3 @@ export interface ObservabilityRecordKindMap {
 }
 
 export const ObservabilityRecordKind: ObservabilityRecordKindMap;
-

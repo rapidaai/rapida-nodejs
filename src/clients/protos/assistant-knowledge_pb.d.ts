@@ -350,4 +350,3 @@ export namespace GetAllAssistantKnowledgeResponse {
     paginated?: common_pb.Paginated.AsObject,
   }
 }
-

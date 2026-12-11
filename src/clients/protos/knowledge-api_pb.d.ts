@@ -1174,4 +1174,3 @@ export namespace KnowledgeLog {
     additionaldataMap: Array<[string, string]>,
   }
 }
-

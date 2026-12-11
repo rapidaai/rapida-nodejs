@@ -11,7 +11,6 @@ interface IAuthenticationServiceService extends grpc.ServiceDefinition<grpc.Unty
   authenticate: grpc.MethodDefinition<web_api_pb.AuthenticateRequest, web_api_pb.AuthenticateResponse>;
   registerUser: grpc.MethodDefinition<web_api_pb.RegisterUserRequest, web_api_pb.AuthenticateResponse>;
   authorize: grpc.MethodDefinition<web_api_pb.AuthorizeRequest, web_api_pb.AuthenticateResponse>;
-  scopeAuthorize: grpc.MethodDefinition<web_api_pb.ScopeAuthorizeRequest, web_api_pb.ScopedAuthenticationResponse>;
   verifyToken: grpc.MethodDefinition<web_api_pb.VerifyTokenRequest, web_api_pb.VerifyTokenResponse>;
   forgotPassword: grpc.MethodDefinition<web_api_pb.ForgotPasswordRequest, web_api_pb.ForgotPasswordResponse>;
   createPassword: grpc.MethodDefinition<web_api_pb.CreatePasswordRequest, web_api_pb.CreatePasswordResponse>;
@@ -30,7 +29,6 @@ export interface IAuthenticationServiceServer extends grpc.UntypedServiceImpleme
   authenticate: grpc.handleUnaryCall<web_api_pb.AuthenticateRequest, web_api_pb.AuthenticateResponse>;
   registerUser: grpc.handleUnaryCall<web_api_pb.RegisterUserRequest, web_api_pb.AuthenticateResponse>;
   authorize: grpc.handleUnaryCall<web_api_pb.AuthorizeRequest, web_api_pb.AuthenticateResponse>;
-  scopeAuthorize: grpc.handleUnaryCall<web_api_pb.ScopeAuthorizeRequest, web_api_pb.ScopedAuthenticationResponse>;
   verifyToken: grpc.handleUnaryCall<web_api_pb.VerifyTokenRequest, web_api_pb.VerifyTokenResponse>;
   forgotPassword: grpc.handleUnaryCall<web_api_pb.ForgotPasswordRequest, web_api_pb.ForgotPasswordResponse>;
   createPassword: grpc.handleUnaryCall<web_api_pb.CreatePasswordRequest, web_api_pb.CreatePasswordResponse>;
@@ -54,9 +52,6 @@ export class AuthenticationServiceClient extends grpc.Client {
   authorize(argument: web_api_pb.AuthorizeRequest, callback: grpc.requestCallback<web_api_pb.AuthenticateResponse>): grpc.ClientUnaryCall;
   authorize(argument: web_api_pb.AuthorizeRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.AuthenticateResponse>): grpc.ClientUnaryCall;
   authorize(argument: web_api_pb.AuthorizeRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.AuthenticateResponse>): grpc.ClientUnaryCall;
-  scopeAuthorize(argument: web_api_pb.ScopeAuthorizeRequest, callback: grpc.requestCallback<web_api_pb.ScopedAuthenticationResponse>): grpc.ClientUnaryCall;
-  scopeAuthorize(argument: web_api_pb.ScopeAuthorizeRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.ScopedAuthenticationResponse>): grpc.ClientUnaryCall;
-  scopeAuthorize(argument: web_api_pb.ScopeAuthorizeRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.ScopedAuthenticationResponse>): grpc.ClientUnaryCall;
   verifyToken(argument: web_api_pb.VerifyTokenRequest, callback: grpc.requestCallback<web_api_pb.VerifyTokenResponse>): grpc.ClientUnaryCall;
   verifyToken(argument: web_api_pb.VerifyTokenRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.VerifyTokenResponse>): grpc.ClientUnaryCall;
   verifyToken(argument: web_api_pb.VerifyTokenRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.VerifyTokenResponse>): grpc.ClientUnaryCall;
@@ -146,6 +141,7 @@ interface IProjectServiceService extends grpc.ServiceDefinition<grpc.UntypedServ
   archiveProject: grpc.MethodDefinition<web_api_pb.ArchiveProjectRequest, web_api_pb.ArchiveProjectResponse>;
   createProjectCredential: grpc.MethodDefinition<web_api_pb.CreateProjectCredentialRequest, web_api_pb.CreateProjectCredentialResponse>;
   getAllProjectCredential: grpc.MethodDefinition<web_api_pb.GetAllProjectCredentialRequest, web_api_pb.GetAllProjectCredentialResponse>;
+  revokeProjectCredential: grpc.MethodDefinition<web_api_pb.RevokeProjectCredentialRequest, web_api_pb.RevokeProjectCredentialResponse>;
 }
 
 export const ProjectServiceService: IProjectServiceService;
@@ -160,6 +156,7 @@ export interface IProjectServiceServer extends grpc.UntypedServiceImplementation
   archiveProject: grpc.handleUnaryCall<web_api_pb.ArchiveProjectRequest, web_api_pb.ArchiveProjectResponse>;
   createProjectCredential: grpc.handleUnaryCall<web_api_pb.CreateProjectCredentialRequest, web_api_pb.CreateProjectCredentialResponse>;
   getAllProjectCredential: grpc.handleUnaryCall<web_api_pb.GetAllProjectCredentialRequest, web_api_pb.GetAllProjectCredentialResponse>;
+  revokeProjectCredential: grpc.handleUnaryCall<web_api_pb.RevokeProjectCredentialRequest, web_api_pb.RevokeProjectCredentialResponse>;
 }
 
 export class ProjectServiceClient extends grpc.Client {
@@ -191,4 +188,7 @@ export class ProjectServiceClient extends grpc.Client {
   getAllProjectCredential(argument: web_api_pb.GetAllProjectCredentialRequest, callback: grpc.requestCallback<web_api_pb.GetAllProjectCredentialResponse>): grpc.ClientUnaryCall;
   getAllProjectCredential(argument: web_api_pb.GetAllProjectCredentialRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.GetAllProjectCredentialResponse>): grpc.ClientUnaryCall;
   getAllProjectCredential(argument: web_api_pb.GetAllProjectCredentialRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.GetAllProjectCredentialResponse>): grpc.ClientUnaryCall;
+  revokeProjectCredential(argument: web_api_pb.RevokeProjectCredentialRequest, callback: grpc.requestCallback<web_api_pb.RevokeProjectCredentialResponse>): grpc.ClientUnaryCall;
+  revokeProjectCredential(argument: web_api_pb.RevokeProjectCredentialRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.RevokeProjectCredentialResponse>): grpc.ClientUnaryCall;
+  revokeProjectCredential(argument: web_api_pb.RevokeProjectCredentialRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<web_api_pb.RevokeProjectCredentialResponse>): grpc.ClientUnaryCall;
 }

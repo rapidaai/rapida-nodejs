@@ -32,3 +32,30 @@ export class BillingServiceClient extends grpc.Client {
   updateSubscription(argument: billing_api_pb.UpdateSubscriptionRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.UpdateSubscriptionResponse>): grpc.ClientUnaryCall;
   updateSubscription(argument: billing_api_pb.UpdateSubscriptionRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.UpdateSubscriptionResponse>): grpc.ClientUnaryCall;
 }
+
+interface IProductUsageServiceService extends grpc.ServiceDefinition<grpc.UntypedServiceImplementation> {
+  createProductUsage: grpc.MethodDefinition<billing_api_pb.CreateProductUsageRequest, billing_api_pb.GetProductUsageResponse>;
+  getProductUsages: grpc.MethodDefinition<billing_api_pb.GetProductUsagesRequest, billing_api_pb.GetUsagesResponse>;
+  getOrganizationUsages: grpc.MethodDefinition<billing_api_pb.GetOrganizationUsagesRequest, billing_api_pb.GetUsagesResponse>;
+}
+
+export const ProductUsageServiceService: IProductUsageServiceService;
+
+export interface IProductUsageServiceServer extends grpc.UntypedServiceImplementation {
+  createProductUsage: grpc.handleUnaryCall<billing_api_pb.CreateProductUsageRequest, billing_api_pb.GetProductUsageResponse>;
+  getProductUsages: grpc.handleUnaryCall<billing_api_pb.GetProductUsagesRequest, billing_api_pb.GetUsagesResponse>;
+  getOrganizationUsages: grpc.handleUnaryCall<billing_api_pb.GetOrganizationUsagesRequest, billing_api_pb.GetUsagesResponse>;
+}
+
+export class ProductUsageServiceClient extends grpc.Client {
+  constructor(address: string, credentials: grpc.ChannelCredentials, options?: object);
+  createProductUsage(argument: billing_api_pb.CreateProductUsageRequest, callback: grpc.requestCallback<billing_api_pb.GetProductUsageResponse>): grpc.ClientUnaryCall;
+  createProductUsage(argument: billing_api_pb.CreateProductUsageRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.GetProductUsageResponse>): grpc.ClientUnaryCall;
+  createProductUsage(argument: billing_api_pb.CreateProductUsageRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.GetProductUsageResponse>): grpc.ClientUnaryCall;
+  getProductUsages(argument: billing_api_pb.GetProductUsagesRequest, callback: grpc.requestCallback<billing_api_pb.GetUsagesResponse>): grpc.ClientUnaryCall;
+  getProductUsages(argument: billing_api_pb.GetProductUsagesRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.GetUsagesResponse>): grpc.ClientUnaryCall;
+  getProductUsages(argument: billing_api_pb.GetProductUsagesRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.GetUsagesResponse>): grpc.ClientUnaryCall;
+  getOrganizationUsages(argument: billing_api_pb.GetOrganizationUsagesRequest, callback: grpc.requestCallback<billing_api_pb.GetUsagesResponse>): grpc.ClientUnaryCall;
+  getOrganizationUsages(argument: billing_api_pb.GetOrganizationUsagesRequest, metadataOrOptions: grpc.Metadata | grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.GetUsagesResponse>): grpc.ClientUnaryCall;
+  getOrganizationUsages(argument: billing_api_pb.GetOrganizationUsagesRequest, metadata: grpc.Metadata | null, options: grpc.CallOptions | null, callback: grpc.requestCallback<billing_api_pb.GetUsagesResponse>): grpc.ClientUnaryCall;
+}

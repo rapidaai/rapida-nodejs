@@ -898,4 +898,3 @@ export namespace GetModerationResponse {
     metricsList: Array<common_pb.Metric.AsObject>,
   }
 }
-

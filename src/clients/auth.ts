@@ -31,8 +31,6 @@ import {
   AuthenticateResponse,
   RegisterUserRequest,
   ForgotPasswordRequest,
-  VerifyTokenRequest,
-  VerifyTokenResponse,
   AuthorizeRequest,
   GetUserResponse,
   GetUserRequest,
@@ -105,25 +103,6 @@ export function RegisterUser(
       (err: ServiceError | null, user: AuthenticateResponse | null) => {
         if (err) reject(err);
         else resolve(user!);
-      }
-    );
-  });
-}
-
-export function VerifyToken(
-  config: ConnectionConfig,
-  token: string,
-  tokenType: string
-): Promise<VerifyTokenResponse> {
-  return new Promise((resolve, reject) => {
-    const requestObject = new VerifyTokenRequest();
-    requestObject.setToken(token);
-    requestObject.setTokentype(tokenType);
-    config.authenticationClient.verifyToken(
-      requestObject,
-      (err: ServiceError | null, tokenResponse: VerifyTokenResponse | null) => {
-        if (err) reject(err);
-        else resolve(tokenResponse!);
       }
     );
   });

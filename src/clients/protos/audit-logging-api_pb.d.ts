@@ -294,4 +294,3 @@ export namespace CreateMetadataResponse {
     error?: common_pb.Error.AsObject,
   }
 }
-

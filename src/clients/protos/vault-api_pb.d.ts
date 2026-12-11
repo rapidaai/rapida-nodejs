@@ -241,4 +241,3 @@ export namespace GetCredentialRequest {
     vaultid: string,
   }
 }
-

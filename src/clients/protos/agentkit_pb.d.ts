@@ -228,4 +228,3 @@ export namespace TalkOutput {
     CONTROL = 17,
   }
 }
-

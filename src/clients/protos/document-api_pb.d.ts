@@ -56,4 +56,3 @@ export namespace IndexKnowledgeDocumentResponse {
     success: boolean,
   }
 }
-
