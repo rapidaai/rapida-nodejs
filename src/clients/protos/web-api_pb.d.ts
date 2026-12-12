@@ -4,6 +4,7 @@
 import * as jspb from "google-protobuf";
 import * as google_protobuf_timestamp_pb from "google-protobuf/google/protobuf/timestamp_pb";
 import * as common_pb from "./common_pb";
+import * as authentication_pb from "./authentication_pb";
 
 export class AuthenticateRequest extends jspb.Message {
   getEmail(): string;
@@ -89,221 +90,6 @@ export namespace Token {
   }
 }
 
-export class OrganizationRole extends jspb.Message {
-  getId(): string;
-  setId(value: string): void;
-
-  getOrganizationid(): string;
-  setOrganizationid(value: string): void;
-
-  getRole(): string;
-  setRole(value: string): void;
-
-  getOrganizationname(): string;
-  setOrganizationname(value: string): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): OrganizationRole.AsObject;
-  static toObject(includeInstance: boolean, msg: OrganizationRole): OrganizationRole.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: OrganizationRole, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): OrganizationRole;
-  static deserializeBinaryFromReader(message: OrganizationRole, reader: jspb.BinaryReader): OrganizationRole;
-}
-
-export namespace OrganizationRole {
-  export type AsObject = {
-    id: string,
-    organizationid: string,
-    role: string,
-    organizationname: string,
-  }
-}
-
-export class ProjectRole extends jspb.Message {
-  getId(): string;
-  setId(value: string): void;
-
-  getProjectid(): string;
-  setProjectid(value: string): void;
-
-  getRole(): string;
-  setRole(value: string): void;
-
-  getProjectname(): string;
-  setProjectname(value: string): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): ProjectRole.AsObject;
-  static toObject(includeInstance: boolean, msg: ProjectRole): ProjectRole.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: ProjectRole, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): ProjectRole;
-  static deserializeBinaryFromReader(message: ProjectRole, reader: jspb.BinaryReader): ProjectRole;
-}
-
-export namespace ProjectRole {
-  export type AsObject = {
-    id: string,
-    projectid: string,
-    role: string,
-    projectname: string,
-  }
-}
-
-export class FeaturePermission extends jspb.Message {
-  getId(): string;
-  setId(value: string): void;
-
-  getFeature(): string;
-  setFeature(value: string): void;
-
-  getIsenable(): boolean;
-  setIsenable(value: boolean): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): FeaturePermission.AsObject;
-  static toObject(includeInstance: boolean, msg: FeaturePermission): FeaturePermission.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: FeaturePermission, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): FeaturePermission;
-  static deserializeBinaryFromReader(message: FeaturePermission, reader: jspb.BinaryReader): FeaturePermission;
-}
-
-export namespace FeaturePermission {
-  export type AsObject = {
-    id: string,
-    feature: string,
-    isenable: boolean,
-  }
-}
-
-export class AuthBillingPlan extends jspb.Message {
-  getPlanslug(): string;
-  setPlanslug(value: string): void;
-
-  getPlanname(): string;
-  setPlanname(value: string): void;
-
-  getQuotasMap(): jspb.Map<string, number>;
-  clearQuotasMap(): void;
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): AuthBillingPlan.AsObject;
-  static toObject(includeInstance: boolean, msg: AuthBillingPlan): AuthBillingPlan.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: AuthBillingPlan, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): AuthBillingPlan;
-  static deserializeBinaryFromReader(message: AuthBillingPlan, reader: jspb.BinaryReader): AuthBillingPlan;
-}
-
-export namespace AuthBillingPlan {
-  export type AsObject = {
-    planslug: string,
-    planname: string,
-    quotasMap: Array<[string, number]>,
-  }
-}
-
-export class Authentication extends jspb.Message {
-  hasUser(): boolean;
-  clearUser(): void;
-  getUser(): common_pb.User | undefined;
-  setUser(value?: common_pb.User): void;
-
-  hasToken(): boolean;
-  clearToken(): void;
-  getToken(): Token | undefined;
-  setToken(value?: Token): void;
-
-  hasOrganizationrole(): boolean;
-  clearOrganizationrole(): void;
-  getOrganizationrole(): OrganizationRole | undefined;
-  setOrganizationrole(value?: OrganizationRole): void;
-
-  clearProjectrolesList(): void;
-  getProjectrolesList(): Array<ProjectRole>;
-  setProjectrolesList(value: Array<ProjectRole>): void;
-  addProjectroles(value?: ProjectRole, index?: number): ProjectRole;
-
-  clearFeaturepermissionsList(): void;
-  getFeaturepermissionsList(): Array<FeaturePermission>;
-  setFeaturepermissionsList(value: Array<FeaturePermission>): void;
-  addFeaturepermissions(value?: FeaturePermission, index?: number): FeaturePermission;
-
-  hasBillingplan(): boolean;
-  clearBillingplan(): void;
-  getBillingplan(): AuthBillingPlan | undefined;
-  setBillingplan(value?: AuthBillingPlan): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): Authentication.AsObject;
-  static toObject(includeInstance: boolean, msg: Authentication): Authentication.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: Authentication, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): Authentication;
-  static deserializeBinaryFromReader(message: Authentication, reader: jspb.BinaryReader): Authentication;
-}
-
-export namespace Authentication {
-  export type AsObject = {
-    user?: common_pb.User.AsObject,
-    token?: Token.AsObject,
-    organizationrole?: OrganizationRole.AsObject,
-    projectrolesList: Array<ProjectRole.AsObject>,
-    featurepermissionsList: Array<FeaturePermission.AsObject>,
-    billingplan?: AuthBillingPlan.AsObject,
-  }
-}
-
-export class ScopedAuthentication extends jspb.Message {
-  getUserid(): number;
-  setUserid(value: number): void;
-
-  getOrganizationid(): number;
-  setOrganizationid(value: number): void;
-
-  getProjectid(): number;
-  setProjectid(value: number): void;
-
-  getStatus(): string;
-  setStatus(value: string): void;
-
-  hasActortype(): boolean;
-  clearActortype(): void;
-  getActortype(): string;
-  setActortype(value: string): void;
-
-  hasActorid(): boolean;
-  clearActorid(): void;
-  getActorid(): string;
-  setActorid(value: string): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): ScopedAuthentication.AsObject;
-  static toObject(includeInstance: boolean, msg: ScopedAuthentication): ScopedAuthentication.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: ScopedAuthentication, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): ScopedAuthentication;
-  static deserializeBinaryFromReader(message: ScopedAuthentication, reader: jspb.BinaryReader): ScopedAuthentication;
-}
-
-export namespace ScopedAuthentication {
-  export type AsObject = {
-    userid: number,
-    organizationid: number,
-    projectid: number,
-    status: string,
-    actortype: string,
-    actorid: string,
-  }
-}
-
 export class AuthenticateResponse extends jspb.Message {
   getCode(): number;
   setCode(value: number): void;
@@ -311,15 +97,20 @@ export class AuthenticateResponse extends jspb.Message {
   getSuccess(): boolean;
   setSuccess(value: boolean): void;
 
-  hasData(): boolean;
-  clearData(): void;
-  getData(): Authentication | undefined;
-  setData(value?: Authentication): void;
-
   hasError(): boolean;
   clearError(): void;
   getError(): common_pb.Error | undefined;
   setError(value?: common_pb.Error): void;
+
+  hasAuthentication(): boolean;
+  clearAuthentication(): void;
+  getAuthentication(): authentication_pb.Authentication | undefined;
+  setAuthentication(value?: authentication_pb.Authentication): void;
+
+  hasToken(): boolean;
+  clearToken(): void;
+  getToken(): Token | undefined;
+  setToken(value?: Token): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AuthenticateResponse.AsObject;
@@ -335,8 +126,9 @@ export namespace AuthenticateResponse {
   export type AsObject = {
     code: number,
     success: boolean,
-    data?: Authentication.AsObject,
     error?: common_pb.Error.AsObject,
+    authentication?: authentication_pb.Authentication.AsObject,
+    token?: Token.AsObject,
   }
 }
 
@@ -499,12 +291,22 @@ export namespace CreatePasswordResponse {
 }
 
 export class VerifyTokenRequest extends jspb.Message {
-  getTokentype(): string;
-  setTokentype(value: string): void;
+  hasUser(): boolean;
+  clearUser(): void;
+  getUser(): VerifyTokenRequest.UserCredential | undefined;
+  setUser(value?: VerifyTokenRequest.UserCredential): void;
 
-  getToken(): string;
-  setToken(value: string): void;
+  hasProject(): boolean;
+  clearProject(): void;
+  getProject(): VerifyTokenRequest.ProjectCredential | undefined;
+  setProject(value?: VerifyTokenRequest.ProjectCredential): void;
 
+  hasOrganization(): boolean;
+  clearOrganization(): void;
+  getOrganization(): VerifyTokenRequest.OrganizationCredential | undefined;
+  setOrganization(value?: VerifyTokenRequest.OrganizationCredential): void;
+
+  getCredentialCase(): VerifyTokenRequest.CredentialCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): VerifyTokenRequest.AsObject;
   static toObject(includeInstance: boolean, msg: VerifyTokenRequest): VerifyTokenRequest.AsObject;
@@ -517,22 +319,96 @@ export class VerifyTokenRequest extends jspb.Message {
 
 export namespace VerifyTokenRequest {
   export type AsObject = {
-    tokentype: string,
-    token: string,
+    user?: VerifyTokenRequest.UserCredential.AsObject,
+    project?: VerifyTokenRequest.ProjectCredential.AsObject,
+    organization?: VerifyTokenRequest.OrganizationCredential.AsObject,
+  }
+
+  export class UserCredential extends jspb.Message {
+    getToken(): string;
+    setToken(value: string): void;
+
+    getUserid(): string;
+    setUserid(value: string): void;
+
+    getSelectedorganizationid(): string;
+    setSelectedorganizationid(value: string): void;
+
+    getSelectedprojectid(): string;
+    setSelectedprojectid(value: string): void;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): UserCredential.AsObject;
+    static toObject(includeInstance: boolean, msg: UserCredential): UserCredential.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: UserCredential, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): UserCredential;
+    static deserializeBinaryFromReader(message: UserCredential, reader: jspb.BinaryReader): UserCredential;
+  }
+
+  export namespace UserCredential {
+    export type AsObject = {
+      token: string,
+      userid: string,
+      selectedorganizationid: string,
+      selectedprojectid: string,
+    }
+  }
+
+  export class ProjectCredential extends jspb.Message {
+    getToken(): string;
+    setToken(value: string): void;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): ProjectCredential.AsObject;
+    static toObject(includeInstance: boolean, msg: ProjectCredential): ProjectCredential.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: ProjectCredential, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): ProjectCredential;
+    static deserializeBinaryFromReader(message: ProjectCredential, reader: jspb.BinaryReader): ProjectCredential;
+  }
+
+  export namespace ProjectCredential {
+    export type AsObject = {
+      token: string,
+    }
+  }
+
+  export class OrganizationCredential extends jspb.Message {
+    getToken(): string;
+    setToken(value: string): void;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): OrganizationCredential.AsObject;
+    static toObject(includeInstance: boolean, msg: OrganizationCredential): OrganizationCredential.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: OrganizationCredential, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): OrganizationCredential;
+    static deserializeBinaryFromReader(message: OrganizationCredential, reader: jspb.BinaryReader): OrganizationCredential;
+  }
+
+  export namespace OrganizationCredential {
+    export type AsObject = {
+      token: string,
+    }
+  }
+
+  export enum CredentialCase {
+    CREDENTIAL_NOT_SET = 0,
+    USER = 3,
+    PROJECT = 4,
+    ORGANIZATION = 5,
   }
 }
 
 export class VerifyTokenResponse extends jspb.Message {
-  getCode(): number;
-  setCode(value: number): void;
-
-  getSuccess(): boolean;
-  setSuccess(value: boolean): void;
-
-  hasData(): boolean;
-  clearData(): void;
-  getData(): Token | undefined;
-  setData(value?: Token): void;
+  hasAuthentication(): boolean;
+  clearAuthentication(): void;
+  getAuthentication(): authentication_pb.Authentication | undefined;
+  setAuthentication(value?: authentication_pb.Authentication): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): VerifyTokenResponse.AsObject;
@@ -546,9 +422,7 @@ export class VerifyTokenResponse extends jspb.Message {
 
 export namespace VerifyTokenResponse {
   export type AsObject = {
-    code: number,
-    success: boolean,
-    data?: Token.AsObject,
+    authentication?: authentication_pb.Authentication.AsObject,
   }
 }
 
@@ -565,62 +439,6 @@ export class AuthorizeRequest extends jspb.Message {
 
 export namespace AuthorizeRequest {
   export type AsObject = {
-  }
-}
-
-export class ScopeAuthorizeRequest extends jspb.Message {
-  getScope(): string;
-  setScope(value: string): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): ScopeAuthorizeRequest.AsObject;
-  static toObject(includeInstance: boolean, msg: ScopeAuthorizeRequest): ScopeAuthorizeRequest.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: ScopeAuthorizeRequest, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): ScopeAuthorizeRequest;
-  static deserializeBinaryFromReader(message: ScopeAuthorizeRequest, reader: jspb.BinaryReader): ScopeAuthorizeRequest;
-}
-
-export namespace ScopeAuthorizeRequest {
-  export type AsObject = {
-    scope: string,
-  }
-}
-
-export class ScopedAuthenticationResponse extends jspb.Message {
-  getCode(): number;
-  setCode(value: number): void;
-
-  getSuccess(): boolean;
-  setSuccess(value: boolean): void;
-
-  hasData(): boolean;
-  clearData(): void;
-  getData(): ScopedAuthentication | undefined;
-  setData(value?: ScopedAuthentication): void;
-
-  hasError(): boolean;
-  clearError(): void;
-  getError(): common_pb.Error | undefined;
-  setError(value?: common_pb.Error): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): ScopedAuthenticationResponse.AsObject;
-  static toObject(includeInstance: boolean, msg: ScopedAuthenticationResponse): ScopedAuthenticationResponse.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: ScopedAuthenticationResponse, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): ScopedAuthenticationResponse;
-  static deserializeBinaryFromReader(message: ScopedAuthenticationResponse, reader: jspb.BinaryReader): ScopedAuthenticationResponse;
-}
-
-export namespace ScopedAuthenticationResponse {
-  export type AsObject = {
-    code: number,
-    success: boolean,
-    data?: ScopedAuthentication.AsObject,
-    error?: common_pb.Error.AsObject,
   }
 }
 
@@ -922,11 +740,6 @@ export class GetOrganizationResponse extends jspb.Message {
   getData(): common_pb.Organization | undefined;
   setData(value?: common_pb.Organization): void;
 
-  hasRole(): boolean;
-  clearRole(): void;
-  getRole(): OrganizationRole | undefined;
-  setRole(value?: OrganizationRole): void;
-
   hasError(): boolean;
   clearError(): void;
   getError(): common_pb.Error | undefined;
@@ -947,7 +760,6 @@ export namespace GetOrganizationResponse {
     code: number,
     success: boolean,
     data?: common_pb.Organization.AsObject,
-    role?: OrganizationRole.AsObject,
     error?: common_pb.Error.AsObject,
   }
 }
@@ -963,11 +775,6 @@ export class CreateOrganizationResponse extends jspb.Message {
   clearData(): void;
   getData(): common_pb.Organization | undefined;
   setData(value?: common_pb.Organization): void;
-
-  hasRole(): boolean;
-  clearRole(): void;
-  getRole(): OrganizationRole | undefined;
-  setRole(value?: OrganizationRole): void;
 
   hasError(): boolean;
   clearError(): void;
@@ -989,7 +796,6 @@ export namespace CreateOrganizationResponse {
     code: number,
     success: boolean,
     data?: common_pb.Organization.AsObject,
-    role?: OrganizationRole.AsObject,
     error?: common_pb.Error.AsObject,
   }
 }
@@ -1371,8 +1177,10 @@ export class ProjectRoleAssignment extends jspb.Message {
   getProjectid(): string;
   setProjectid(value: string): void;
 
-  getProjectrole(): string;
-  setProjectrole(value: string): void;
+  clearRoledefinitionidsList(): void;
+  getRoledefinitionidsList(): Array<string>;
+  setRoledefinitionidsList(value: Array<string>): void;
+  addRoledefinitionids(value: string, index?: number): string;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ProjectRoleAssignment.AsObject;
@@ -1387,7 +1195,7 @@ export class ProjectRoleAssignment extends jspb.Message {
 export namespace ProjectRoleAssignment {
   export type AsObject = {
     projectid: string,
-    projectrole: string,
+    roledefinitionidsList: Array<string>,
   }
 }
 
@@ -1395,13 +1203,15 @@ export class InviteUserToOrganizationRequest extends jspb.Message {
   getEmail(): string;
   setEmail(value: string): void;
 
-  getOrganizationrole(): string;
-  setOrganizationrole(value: string): void;
-
   clearProjectrolesList(): void;
   getProjectrolesList(): Array<ProjectRoleAssignment>;
   setProjectrolesList(value: Array<ProjectRoleAssignment>): void;
   addProjectroles(value?: ProjectRoleAssignment, index?: number): ProjectRoleAssignment;
+
+  clearOrganizationroledefinitionidsList(): void;
+  getOrganizationroledefinitionidsList(): Array<string>;
+  setOrganizationroledefinitionidsList(value: Array<string>): void;
+  addOrganizationroledefinitionids(value: string, index?: number): string;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): InviteUserToOrganizationRequest.AsObject;
@@ -1416,8 +1226,8 @@ export class InviteUserToOrganizationRequest extends jspb.Message {
 export namespace InviteUserToOrganizationRequest {
   export type AsObject = {
     email: string,
-    organizationrole: string,
     projectrolesList: Array<ProjectRoleAssignment.AsObject>,
+    organizationroledefinitionidsList: Array<string>,
   }
 }
 
@@ -1487,8 +1297,10 @@ export class UpdateUserOrganizationRoleRequest extends jspb.Message {
   getUserid(): string;
   setUserid(value: string): void;
 
-  getOrganizationrole(): string;
-  setOrganizationrole(value: string): void;
+  clearRoledefinitionidsList(): void;
+  getRoledefinitionidsList(): Array<string>;
+  setRoledefinitionidsList(value: Array<string>): void;
+  addRoledefinitionids(value: string, index?: number): string;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): UpdateUserOrganizationRoleRequest.AsObject;
@@ -1503,7 +1315,7 @@ export class UpdateUserOrganizationRoleRequest extends jspb.Message {
 export namespace UpdateUserOrganizationRoleRequest {
   export type AsObject = {
     userid: string,
-    organizationrole: string,
+    roledefinitionidsList: Array<string>,
   }
 }
 
@@ -1778,6 +1590,12 @@ export class ProjectCredential extends jspb.Message {
   getUpdateddate(): google_protobuf_timestamp_pb.Timestamp | undefined;
   setUpdateddate(value?: google_protobuf_timestamp_pb.Timestamp): void;
 
+  getRoledefinitionid(): string;
+  setRoledefinitionid(value: string): void;
+
+  getRolename(): string;
+  setRolename(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ProjectCredential.AsObject;
   static toObject(includeInstance: boolean, msg: ProjectCredential): ProjectCredential.AsObject;
@@ -1800,6 +1618,8 @@ export namespace ProjectCredential {
     updatedactor?: common_pb.AuditActor.AsObject,
     createddate?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     updateddate?: google_protobuf_timestamp_pb.Timestamp.AsObject,
+    roledefinitionid: string,
+    rolename: string,
   }
 }
 
@@ -1809,6 +1629,9 @@ export class CreateProjectCredentialRequest extends jspb.Message {
 
   getName(): string;
   setName(value: string): void;
+
+  getRoledefinitionid(): string;
+  setRoledefinitionid(value: string): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CreateProjectCredentialRequest.AsObject;
@@ -1824,6 +1647,7 @@ export namespace CreateProjectCredentialRequest {
   export type AsObject = {
     projectid: string,
     name: string,
+    roledefinitionid: string,
   }
 }
 
@@ -1856,6 +1680,30 @@ export namespace GetAllProjectCredentialRequest {
     paginate?: common_pb.Paginate.AsObject,
     criteriasList: Array<common_pb.Criteria.AsObject>,
     projectid: string,
+  }
+}
+
+export class RevokeProjectCredentialRequest extends jspb.Message {
+  getProjectid(): string;
+  setProjectid(value: string): void;
+
+  getCredentialid(): string;
+  setCredentialid(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): RevokeProjectCredentialRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: RevokeProjectCredentialRequest): RevokeProjectCredentialRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: RevokeProjectCredentialRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): RevokeProjectCredentialRequest;
+  static deserializeBinaryFromReader(message: RevokeProjectCredentialRequest, reader: jspb.BinaryReader): RevokeProjectCredentialRequest;
+}
+
+export namespace RevokeProjectCredentialRequest {
+  export type AsObject = {
+    projectid: string,
+    credentialid: string,
   }
 }
 
@@ -1937,3 +1785,36 @@ export namespace GetAllProjectCredentialResponse {
   }
 }
 
+export class RevokeProjectCredentialResponse extends jspb.Message {
+  getCode(): number;
+  setCode(value: number): void;
+
+  getSuccess(): boolean;
+  setSuccess(value: boolean): void;
+
+  getId(): string;
+  setId(value: string): void;
+
+  hasError(): boolean;
+  clearError(): void;
+  getError(): common_pb.Error | undefined;
+  setError(value?: common_pb.Error): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): RevokeProjectCredentialResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: RevokeProjectCredentialResponse): RevokeProjectCredentialResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: RevokeProjectCredentialResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): RevokeProjectCredentialResponse;
+  static deserializeBinaryFromReader(message: RevokeProjectCredentialResponse, reader: jspb.BinaryReader): RevokeProjectCredentialResponse;
+}
+
+export namespace RevokeProjectCredentialResponse {
+  export type AsObject = {
+    code: number,
+    success: boolean,
+    id: string,
+    error?: common_pb.Error.AsObject,
+  }
+}

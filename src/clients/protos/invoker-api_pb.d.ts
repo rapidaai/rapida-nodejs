@@ -228,4 +228,3 @@ export namespace ProbeResponse {
     error?: common_pb.Error.AsObject,
   }
 }
-

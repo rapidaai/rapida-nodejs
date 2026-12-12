@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 # === CONFIG ===
 PROTO_DIR="./src/clients/protos/artifacts"
 OUT_DIR="./src/clients/protos"
@@ -20,5 +22,9 @@ npx grpc_tools_node_protoc \
   --ts_out="service=grpc-node:$OUT_DIR" \
   --grpc_out=grpc_js:"$OUT_DIR" \
   -I "$PROTO_DIR" "$PROTO_DIR"/*.proto
+
+for generated_file in "$OUT_DIR"/*.js "$OUT_DIR"/*.d.ts; do
+  perl -0pi -e 's/\n+\z/\n/' "$generated_file"
+done
 
 echo "Protobuf and gRPC code generated successfully in $OUT_DIR"

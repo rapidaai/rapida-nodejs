@@ -151,4 +151,3 @@ export namespace GetConnectorFilesResponse {
     argsMap: Array<[string, string]>,
   }
 }
-

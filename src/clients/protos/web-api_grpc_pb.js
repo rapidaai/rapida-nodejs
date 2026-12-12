@@ -5,6 +5,7 @@ var grpc = require('@grpc/grpc-js');
 var web$api_pb = require('./web-api_pb.js');
 var google_protobuf_timestamp_pb = require('google-protobuf/google/protobuf/timestamp_pb.js');
 var common_pb = require('./common_pb.js');
+var authentication_pb = require('./authentication_pb.js');
 
 function serialize_BaseResponse(arg) {
   if (!(arg instanceof common_pb.BaseResponse)) {
@@ -435,26 +436,26 @@ function deserialize_web_api_RegisterUserRequest(buffer_arg) {
   return web$api_pb.RegisterUserRequest.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
-function serialize_web_api_ScopeAuthorizeRequest(arg) {
-  if (!(arg instanceof web$api_pb.ScopeAuthorizeRequest)) {
-    throw new Error('Expected argument of type web_api.ScopeAuthorizeRequest');
+function serialize_web_api_RevokeProjectCredentialRequest(arg) {
+  if (!(arg instanceof web$api_pb.RevokeProjectCredentialRequest)) {
+    throw new Error('Expected argument of type web_api.RevokeProjectCredentialRequest');
   }
   return Buffer.from(arg.serializeBinary());
 }
 
-function deserialize_web_api_ScopeAuthorizeRequest(buffer_arg) {
-  return web$api_pb.ScopeAuthorizeRequest.deserializeBinary(new Uint8Array(buffer_arg));
+function deserialize_web_api_RevokeProjectCredentialRequest(buffer_arg) {
+  return web$api_pb.RevokeProjectCredentialRequest.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
-function serialize_web_api_ScopedAuthenticationResponse(arg) {
-  if (!(arg instanceof web$api_pb.ScopedAuthenticationResponse)) {
-    throw new Error('Expected argument of type web_api.ScopedAuthenticationResponse');
+function serialize_web_api_RevokeProjectCredentialResponse(arg) {
+  if (!(arg instanceof web$api_pb.RevokeProjectCredentialResponse)) {
+    throw new Error('Expected argument of type web_api.RevokeProjectCredentialResponse');
   }
   return Buffer.from(arg.serializeBinary());
 }
 
-function deserialize_web_api_ScopedAuthenticationResponse(buffer_arg) {
-  return web$api_pb.ScopedAuthenticationResponse.deserializeBinary(new Uint8Array(buffer_arg));
+function deserialize_web_api_RevokeProjectCredentialResponse(buffer_arg) {
+  return web$api_pb.RevokeProjectCredentialResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_web_api_SocialAuthenticationRequest(arg) {
@@ -623,17 +624,6 @@ var AuthenticationServiceService = exports.AuthenticationServiceService = {
     requestDeserialize: deserialize_web_api_AuthorizeRequest,
     responseSerialize: serialize_web_api_AuthenticateResponse,
     responseDeserialize: deserialize_web_api_AuthenticateResponse,
-  },
-  scopeAuthorize: {
-    path: '/web_api.AuthenticationService/ScopeAuthorize',
-    requestStream: false,
-    responseStream: false,
-    requestType: web$api_pb.ScopeAuthorizeRequest,
-    responseType: web$api_pb.ScopedAuthenticationResponse,
-    requestSerialize: serialize_web_api_ScopeAuthorizeRequest,
-    requestDeserialize: deserialize_web_api_ScopeAuthorizeRequest,
-    responseSerialize: serialize_web_api_ScopedAuthenticationResponse,
-    responseDeserialize: deserialize_web_api_ScopedAuthenticationResponse,
   },
   //
 verifyToken: {
@@ -930,6 +920,17 @@ var ProjectServiceService = exports.ProjectServiceService = {
     requestDeserialize: deserialize_web_api_GetAllProjectCredentialRequest,
     responseSerialize: serialize_web_api_GetAllProjectCredentialResponse,
     responseDeserialize: deserialize_web_api_GetAllProjectCredentialResponse,
+  },
+  revokeProjectCredential: {
+    path: '/web_api.ProjectService/RevokeProjectCredential',
+    requestStream: false,
+    responseStream: false,
+    requestType: web$api_pb.RevokeProjectCredentialRequest,
+    responseType: web$api_pb.RevokeProjectCredentialResponse,
+    requestSerialize: serialize_web_api_RevokeProjectCredentialRequest,
+    requestDeserialize: deserialize_web_api_RevokeProjectCredentialRequest,
+    responseSerialize: serialize_web_api_RevokeProjectCredentialResponse,
+    responseDeserialize: deserialize_web_api_RevokeProjectCredentialResponse,
   },
 };
 

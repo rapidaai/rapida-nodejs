@@ -130,4 +130,3 @@ export namespace NotificationSettingResponse {
     error?: common_pb.Error.AsObject,
   }
 }
-

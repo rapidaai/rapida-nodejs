@@ -91,7 +91,6 @@ export {
   AuthenticateUser,
   AuthorizeUser,
   RegisterUser,
-  VerifyToken,
   ForgotPassword,
   CreatePassword,
   GetUser,
@@ -187,7 +186,7 @@ export {
   UpdateKnowledgeDocumentSegment,
 } from "@/rapida/clients/knowledge";
 export {
-  AddUsersToProject,
+  AddUserToProjects,
   CreateProject,
   UpdateProject,
   GetAllProject,
@@ -568,21 +567,12 @@ export {
   AuthenticateRequest,
   RegisterUserRequest,
   Token,
-  OrganizationRole,
-  ProjectRole,
-  FeaturePermission,
-  Authentication,
-  ScopedAuthentication,
   AuthenticateResponse,
   ForgotPasswordRequest,
   ForgotPasswordResponse,
   CreatePasswordRequest,
   CreatePasswordResponse,
-  VerifyTokenRequest,
-  VerifyTokenResponse,
   AuthorizeRequest,
-  ScopeAuthorizeRequest,
-  ScopedAuthenticationResponse,
   GetUserRequest,
   GetUserResponse,
   UpdateUserRequest,
@@ -606,6 +596,7 @@ export {
   GetProjectResponse,
   GetAllProjectRequest,
   GetAllProjectResponse,
+  ProjectRoleAssignment,
   AddUserToProjectsRequest,
   ArchiveProjectRequest,
   ArchiveProjectResponse,
@@ -618,6 +609,23 @@ export {
   ChangePasswordRequest,
   ChangePasswordResponse,
 } from "@/rapida/clients/protos/web-api_pb";
+
+export {
+  Authentication,
+  Principal as AuthenticationPrincipal,
+  Identity as AuthenticationIdentity,
+  ServiceActor as AuthenticationServiceActor,
+  Tenant as AuthenticationTenant,
+  Proof as AuthenticationProof,
+  ProofReference as AuthenticationProofReference,
+  User as AuthenticationUser,
+  Organization as AuthenticationOrganization,
+  Project as AuthenticationProject,
+  Role as AuthenticationRole,
+  Permission as AuthenticationPermission,
+  BillingPlan as AuthenticationBillingPlan,
+  BillingPlanQuota as AuthenticationBillingPlanQuota,
+} from "@/rapida/clients/protos/authentication_pb";
 
 /* ========================================================================== */
 /* Proto Message Exports - WebRTC                                            */

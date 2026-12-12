@@ -549,4 +549,3 @@ export namespace AssistantToolLog {
     toolcallid: string,
   }
 }
-

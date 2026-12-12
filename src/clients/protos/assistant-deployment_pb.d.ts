@@ -1084,4 +1084,3 @@ export namespace GetAllAssistantDeploymentRequest {
     criteriasList: Array<common_pb.Criteria.AsObject>,
   }
 }
-
